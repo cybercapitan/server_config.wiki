@@ -1,9 +1,20 @@
-```
+This is a bash script that creates a .ssh folder for a specific user, whose username is read from a .env file located at $HOME/server_config. When executed, it assumes that you're running as root.
 
+# Help
+```
+# Define usage function to display help
+usage() {
+  echo "Usage: $0 [-b key_length] [-k] [-h|--help]"
+  echo ""
+  echo "  -b key_length  Specify the key length for the key pair. Default is 4096."
+  echo "  -k             Generate key pair in the .ssh folder. If not specified, only an empty .ssh folder will be created."
+  echo "  -h|--help      Show this help message."
+  echo ""
+}
 ```
 With this version of the script, you can display the help menu by using either -h or --help as an argument when running the script.
 
-This is a bash script that creates a .ssh folder for a specific user, whose username is read from a .env file located at $HOME/server_config. When executed, it assumes that you're running as root.
+# While Loop
 ```
 # Parse command line options
 while getopts "b:kh" opt; do
@@ -50,6 +61,7 @@ In the line `echo "Invalid option: -$OPTARG" >&2`, the echo command outputs the 
 
 Standard error (stderr) is a separate output stream used to write error messages, warnings, or other diagnostic information. By redirecting the output to stderr, the error message will be clearly distinguishable from normal output and can be easily processed by other scripts or tools.
 
+# Username from .env
 ```
 # Check if .env file exists
 if [ ! -f $HOME/server_config/.env ]; then
@@ -68,7 +80,7 @@ fi
 ```
 Before reading the username from the .env file, the script determine if .env exists. If so, the script uses `grep` and `cut` to extract the value of the USERNAME variable from the .env file. After that it checks if the `$username` variable is successfully assigned with a value.
 
-
+# Create ssh-Folder
 ```
 # Create .ssh folder for the user if it does not exist
 if [ ! -d /home/$username ]; then
@@ -88,6 +100,7 @@ The chown command is used to change the owner and/or group ownership of a file o
 In this script, chown $username:$username changes the owner and the group ownership of the .ssh folder to the value stored in the username variable. The format $username:$username specifies both the owner and the group of the file to be changed, separated by a colon.
 So, for example, if the username variable has the value john, then the command chown john:john will change the owner and group ownership of the file or directory to the john user and the john group, respectively.
 
+# Create Key Pair
 ```
 # Generate key pair if -k option is specified
 if [ "$generate_key" = true ]; then
