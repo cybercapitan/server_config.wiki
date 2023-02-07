@@ -21,9 +21,9 @@ The lines of code in the section "Configure the automatic updates" are setting u
     3. The Unattended-Upgrade::Automatic-Reboot line sets the automatic reboot option to "false", meaning that after an update, the server will not automatically reboot. You will need to manually reboot the server.
     4. The EOF line closes the file.
 
-This configuration file allows unattended-upgrades to automatically update packages from the specified sources and ensures that the server does not automatically reboot after an update. The <<EOF syntax is called a "here document" in bash. It's used to redirect the input to a command from a string or a block of text. In this line of code, sudo cat > /etc/apt/apt.conf.d/50unattended-upgrades <<EOF, the cat command is used to concatenate and display the contents of files. The > operator is used to redirect the standard output of cat to a new file /etc/apt/apt.conf.d/50unattended-upgrades and overwrite it.
+This configuration file allows unattended-upgrades to automatically update packages from the specified sources and ensures that the server does not automatically reboot after an update. The `<<EOF` syntax is called a "here document" in bash. It's used to redirect the input to a command from a string or a block of text. In this line of code `sudo cat > /etc/apt/apt.conf.d/50unattended-upgrades <<EOF`, the cat command is used to concatenate and display the contents of files. The `>` operator is used to redirect the standard output of `cat` to a new file `/etc/apt/apt.conf.d/50unattended-upgrades` and overwrite it.
 
-So, the line sudo cat > /etc/apt/apt.conf.d/50unattended-upgrades <<EOF creates a new file /etc/apt/apt.conf.d/50unattended-upgrades or overwrites it if it already exists, and the contents of the here document (from EOF to the end of the script) are written to this file. In this script, the contents of the here document are the configurations for the unattended-upgrades package.
+So, the line `sudo cat > /etc/apt/apt.conf.d/50unattended-upgrades <<EOF` creates a new file `/etc/apt/apt.conf.d/50unattended-upgrades` or overwrites it if it already exists, and the contents of the `here document` (from EOF to the end of the script) are written to this file. In this script, the contents of the `here document` are the configurations for the unattended-upgrades package.
 
 # Noninteractive
 ```
