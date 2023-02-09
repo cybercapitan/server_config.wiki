@@ -19,6 +19,11 @@ So, in simple words, if the $HOME/server_config/.env file does not exist, the sc
 # Source the .env file
 source $HOME/server_config/.env
 
+# Assign the values from the .env file to variables
+port=$SSH_PORT
+address_family=$SSH_ADDRESS_FAMILY
+permit_root_login=$SSH_PERMIT_ROOT_LOGIN
+password_authentication=$SSH_PASSWORD_AUTHENTICATION
 ```
 The `source command` is used in Unix shell to execute the contents of a file in the current shell environment. When you run a shell script, it runs in a new shell process, separate from your current shell environment. The `source command` allows you to execute a script in the same shell process, so that any changes made to the environment within the script are visible after the script is finished executing.
 
